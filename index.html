@@ -358,9 +358,45 @@ footer { background:var(--azul); padding:4rem 6vw; }
 @media(max-width:600px){
   .footer-top { grid-template-columns:1fr; }
 }
+
+/* ── LGPD · BANNER DE COOKIES ── */
+.cookie-bar {
+  position:fixed; left:0; right:0; bottom:-100%; z-index:200;
+  background:var(--marrom);
+  padding:1.5rem 6vw;
+  display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center; justify-content:space-between;
+  transition:bottom 0.5s ease;
+  border-top:1px solid rgba(229,215,188,0.15);
+}
+.cookie-bar.show { bottom:0; }
+.cookie-texto { font-family:'Satoshi',sans-serif; font-size:0.8rem; line-height:1.7; color:var(--off); opacity:0.85; max-width:640px; }
+.cookie-texto a { color:var(--azul); text-decoration:underline; }
+.cookie-acoes { display:flex; gap:0.5rem 1.5rem; align-items:center; flex-shrink:0; flex-wrap:wrap; }
+.cookie-aceitar {
+  font-family:'IBM Plex Mono',monospace; font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--marrom); background:var(--azul); border:none; cursor:pointer;
+  padding:1rem 2rem; transition:opacity 0.25s;
+}
+.cookie-aceitar:hover { opacity:0.85; }
+.cookie-recusar {
+  background:none; border:none; cursor:pointer;
+  font-family:'IBM Plex Mono',monospace; font-size:0.56rem;
+  letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--off); opacity:0.6; padding:1rem 0.25rem; transition:opacity 0.2s;
+}
+.cookie-recusar:hover { opacity:0.9; }
+.footer-legal { font-family:'IBM Plex Mono',monospace; font-size:0.46rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--marrom); opacity:0.4; }
+.footer-legal a { color:inherit; text-decoration:none; transition:opacity 0.2s; }
+.footer-legal a:hover { opacity:1; text-decoration:underline; }
+@media (max-width:600px){ .cookie-bar { flex-direction:column; align-items:flex-start; } }
+@media (prefers-reduced-motion: reduce) { .cookie-bar { transition:none; } }
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6P5BT8S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- NAV -->
 <nav>
@@ -557,6 +593,7 @@ footer { background:var(--azul); padding:4rem 6vw; }
   </div>
   <div class="footer-bottom">
     <p class="footer-cnpj ibm">CNPJ 59.082.553/0001-02 · Verve Marketing · © 2026</p>
+    <p class="footer-legal ibm"><a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Política de Privacidade</a></p>
     <p class="footer-tagline ibm">Fazemos hoje o que permanece amanhã</p>
   </div>
 </footer>
@@ -576,5 +613,15 @@ function toggleFaq(btn) {
   if (!aberto) item.classList.add('aberto');
 }
 </script>
+
+<!-- LGPD: banner de cookies -->
+<div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Aviso de cookies">
+  <p class="cookie-texto">Usamos cookies para entender como você navega pelo site e melhorar sua experiência. Você pode aceitar ou recusar. Saiba mais na nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
+  <div class="cookie-acoes">
+    <button class="cookie-aceitar" onclick="verveAceitarCookies()">Aceitar</button>
+    <button class="cookie-recusar" onclick="verveRecusarCookies()">Recusar</button>
+  </div>
+</div>
+<script src="consent.js?v=1"></script>
 </body>
 </html>

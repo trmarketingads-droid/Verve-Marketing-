@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termos de Uso — Verve Marketing</title>
+<meta name="robots" content="index,follow">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family:'Qasbyne'; src:url('Qasbyne.otf') format('opentype'); font-weight:400; }
+
+:root { --marrom:#4A382D; --vinho:#550B18; --azul:#D1E2EC; --bege:#E5D7BC; --off:#FAF7F2; }
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--off); font-family:'Satoshi',sans-serif; color:var(--marrom); overflow-x:hidden; }
+.qa { font-family:'Qasbyne','Georgia',serif; }
+.ibm { font-family:'IBM Plex Mono',monospace; }
+nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:1.5rem 6vw; display:flex; justify-content:space-between; align-items:center; background:rgba(250,247,242,0.96); backdrop-filter:blur(12px); border-bottom:1px solid rgba(74,56,45,0.07); }
+.nav-marca { font-family:'Qasbyne','Georgia',serif; font-size:1.05rem; color:var(--marrom); text-decoration:none; }
+.nav-cta { font-family:'IBM Plex Mono',monospace; font-size:0.56rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--azul); background:var(--marrom); padding:0.7rem 1.5rem; text-decoration:none; transition:opacity 0.2s; }
+.nav-cta:hover { opacity:0.85; }
+.sec-eyebrow { font-size:0.54rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--marrom); opacity:0.45; margin-bottom:1.25rem; }
+.sec-titulo { font-size:clamp(2.2rem,4.5vw,3.8rem); font-weight:400; line-height:1.1; letter-spacing:-0.02em; color:var(--marrom); }
+.legal-hero { padding:11rem 6vw 3rem; border-bottom:1px solid rgba(74,56,45,0.1); }
+.legal-updated { font-size:0.54rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--marrom); opacity:0.4; margin-top:1rem; }
+.legal-body { padding:4rem 6vw 8rem; max-width:760px; margin:0 auto; }
+.legal-body h2 { font-family:'Qasbyne','Georgia',serif; font-weight:400; font-size:1.35rem; color:var(--marrom); margin:2.75rem 0 1rem; }
+.legal-body h2:first-of-type { margin-top:0; }
+.legal-body p { font-size:0.92rem; line-height:1.9; color:var(--marrom); opacity:0.75; margin-bottom:1.25rem; }
+.legal-body ul { margin:0 0 1.25rem 1.25rem; }
+.legal-body li { font-size:0.92rem; line-height:1.85; color:var(--marrom); opacity:0.75; margin-bottom:0.5rem; }
+.legal-body strong { color:var(--marrom); opacity:1; font-weight:500; }
+.legal-body a { color:var(--marrom); }
+.legal-back { display:inline-block; font-size:0.56rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--marrom); opacity:0.55; text-decoration:none; margin-bottom:2.5rem; transition:opacity 0.2s; }
+.legal-back:hover { opacity:0.9; }
+footer { background:var(--azul); padding:4rem 6vw 3rem; }
+.footer-marca-nome { font-family:'Qasbyne','Georgia',serif; font-size:1.15rem; color:var(--marrom); margin-bottom:0.4rem; }
+.footer-tagline { font-family:'IBM Plex Mono',monospace; font-size:0.48rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--marrom); opacity:0.5; }
+.footer-bottom { display:flex; justify-content:space-between; align-items:center; padding-top:2rem; margin-top:2rem; border-top:1px solid rgba(74,56,45,0.12); flex-wrap:wrap; gap:1rem; }
+.footer-cnpj, .footer-legal { font-family:'IBM Plex Mono',monospace; font-size:0.46rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--marrom); opacity:0.45; }
+.footer-legal a { color:inherit; text-decoration:none; }
+.footer-legal a:hover { text-decoration:underline; }
+
+/* ── LGPD · BANNER DE COOKIES ── */
+.cookie-bar {
+  position:fixed; left:0; right:0; bottom:-100%; z-index:200;
+  background:var(--marrom);
+  padding:1.5rem 6vw;
+  display:flex; flex-wrap:wrap; gap:1.5rem; align-items:center; justify-content:space-between;
+  transition:bottom 0.5s ease;
+  border-top:1px solid rgba(229,215,188,0.15);
+}
+.cookie-bar.show { bottom:0; }
+.cookie-texto { font-family:'Satoshi',sans-serif; font-size:0.8rem; line-height:1.7; color:var(--off); opacity:0.85; max-width:640px; }
+.cookie-texto a { color:var(--azul); text-decoration:underline; }
+.cookie-acoes { display:flex; gap:0.5rem 1.5rem; align-items:center; flex-shrink:0; flex-wrap:wrap; }
+.cookie-aceitar {
+  font-family:'IBM Plex Mono',monospace; font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--marrom); background:var(--azul); border:none; cursor:pointer;
+  padding:1rem 2rem; transition:opacity 0.25s;
+}
+.cookie-aceitar:hover { opacity:0.85; }
+.cookie-recusar {
+  background:none; border:none; cursor:pointer;
+  font-family:'IBM Plex Mono',monospace; font-size:0.56rem;
+  letter-spacing:0.18em; text-transform:uppercase;
+  color:var(--off); opacity:0.6; padding:1rem 0.25rem; transition:opacity 0.2s;
+}
+.cookie-recusar:hover { opacity:0.9; }
+.footer-legal { font-family:'IBM Plex Mono',monospace; font-size:0.46rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--marrom); opacity:0.4; }
+.footer-legal a { color:inherit; text-decoration:none; transition:opacity 0.2s; }
+.footer-legal a:hover { opacity:1; text-decoration:underline; }
+@media (max-width:600px){ .cookie-bar { flex-direction:column; align-items:flex-start; } }
+@media (prefers-reduced-motion: reduce) { .cookie-bar { transition:none; } }
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P6P5BT8S"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav>
+  <a href="index.html" class="nav-marca">verve marketing</a>
+  <a href="https://wa.me/5544999259338" class="nav-cta ibm" target="_blank" rel="noopener">Falar com a Verve →</a>
+</nav>
+
+<section class="legal-hero">
+  <p class="sec-eyebrow ibm">Documento legal</p>
+  <h1 class="sec-titulo qa">Termos de Uso</h1>
+  <p class="legal-updated ibm">Última atualização: novembro de 2026</p>
+</section>
+
+<section class="legal-body">
+  <a href="index.html" class="legal-back ibm">← Voltar para o site</a>
+
+  <h2>1. Aceitação dos termos</h2>
+  <p>Este documento estabelece as condições gerais de uso do site institucional da Verve Marketing ("Verve", "nós"). Ao acessar e navegar por este site, você concorda com os termos aqui descritos. Caso não concorde, recomendamos que não utilize o site.</p>
+
+  <h2>2. Sobre a Verve</h2>
+  <p>A Verve Marketing é uma empresa de comunicação e marca, inscrita sob o CNPJ 59.082.553/0001-02, sediada em Cianorte, Paraná, com atendimento remoto para todo o Brasil. O contato oficial pode ser feito pelo e-mail <strong>contato.grupoverve@gmail.com</strong> ou pelo WhatsApp <strong>(44) 99925-9338</strong>.</p>
+
+  <h2>3. Sobre os serviços apresentados</h2>
+  <p>Este site apresenta os serviços da Verve — planejamento de comunicação, branding, produção de conteúdo, gestão de comunicação e amplificação — de forma institucional e informativa. As descrições têm caráter geral e podem ser ajustadas conforme o escopo definido em proposta comercial específica para cada marca atendida. Nenhuma informação disponibilizada neste site constitui oferta vinculante, orçamento ou proposta comercial fechada — condições, prazos e escopos são sempre definidos individualmente entre a Verve e cada cliente.</p>
+
+  <h2>4. Uso do site</h2>
+  <p>O conteúdo deste site é disponibilizado para fins informativos sobre a atuação da Verve. Você concorda em não utilizar o site para finalidades ilícitas, para tentar acessar áreas restritas sem autorização, ou para reproduzir seu conteúdo de forma não autorizada.</p>
+
+  <h2>5. Propriedade intelectual</h2>
+  <p>Os textos, identidade visual, nome e marca Verve, imagens e demais elementos deste site são de propriedade da Verve Marketing ou utilizados sob autorização, sendo protegidos pela legislação de propriedade intelectual vigente. É vedada a reprodução total ou parcial sem autorização prévia e expressa.</p>
+
+  <h2>6. Links externos</h2>
+  <p>Este site contém links para plataformas de terceiros, como WhatsApp e Instagram. A Verve não se responsabiliza pelo conteúdo, práticas de privacidade ou disponibilidade desses serviços externos, que possuem seus próprios termos e políticas.</p>
+
+  <h2>7. Privacidade e cookies</h2>
+  <p>O tratamento de dados pessoais e o uso de cookies neste site estão descritos na <a href="privacidade.html">Política de Privacidade</a>.</p>
+
+  <h2>8. Limitação de responsabilidade</h2>
+  <p>Empregamos esforços razoáveis para manter as informações deste site atualizadas e corretas, mas não garantimos ausência total de erros, interrupções ou imprecisões. O uso do site é de responsabilidade de quem o acessa.</p>
+
+  <h2>9. Alterações destes termos</h2>
+  <p>Estes Termos de Uso podem ser atualizados a qualquer momento, para refletir mudanças no site, nos serviços da Verve ou na legislação aplicável. A versão vigente é sempre a publicada nesta página.</p>
+
+  <h2>10. Legislação aplicável</h2>
+  <p>Estes termos são regidos pelas leis da República Federativa do Brasil. Fica eleito o foro da comarca de Cianorte, Paraná, para dirimir eventuais controvérsias.</p>
+
+  <h2>11. Contato</h2>
+  <p>Dúvidas sobre estes Termos de Uso podem ser enviadas para <strong>contato.grupoverve@gmail.com</strong>.</p>
+</section>
+
+<footer>
+  <p class="footer-marca-nome qa">verve marketing</p>
+  <p class="footer-tagline ibm">Cianorte · PR — Atendimento nacional</p>
+  <div class="footer-bottom">
+    <p class="footer-cnpj ibm">CNPJ 59.082.553/0001-02 · Verve Marketing · © 2026</p>
+    <p class="footer-legal ibm"><a href="termos.html">Termos de Uso</a> · <a href="privacidade.html">Política de Privacidade</a></p>
+  </div>
+</footer>
+
+<!-- LGPD: banner de cookies -->
+<div class="cookie-bar" id="cookieBar" role="dialog" aria-label="Aviso de cookies">
+  <p class="cookie-texto">Usamos cookies para entender como você navega pelo site e melhorar sua experiência. Você pode aceitar ou recusar. Saiba mais na nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
+  <div class="cookie-acoes">
+    <button class="cookie-aceitar" onclick="verveAceitarCookies()">Aceitar</button>
+    <button class="cookie-recusar" onclick="verveRecusarCookies()">Recusar</button>
+  </div>
+</div>
+
+<script src="consent.js?v=1"></script>
+</body>
+</html>
